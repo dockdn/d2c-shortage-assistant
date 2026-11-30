@@ -25,7 +25,8 @@ Confirm base URL, tenant/warehouse/client identifiers, authentication/token rene
 3. Verified exclusively MV-M1 availability → MV-M1 Portal.
 4. Verified zero usable inventory → Out of Stock.
 5. Inventory uncertainty, transfer/rework-only stock, or reported issue → Investigation.
-6. Remaining eligible shortages → automatically assigned to Runner.
+6. Exclude fully covered verified pickable shelf shortages requiring no intervention; calculate remaining uncovered quantities for partial coverage.
+7. Remaining eligible shortages → automatically assigned to Runner.
 Preserve manual overrides and stable shortage episode IDs. Never infer OOS from failed/partial reads. Use client + SKU + warehouse for matching, deduplicate order lines, sort oldest outstanding order first.
 
 Shelf and FM are pickable; STS, STW, FL, R-100 and letter.number pseudo-shelves are storage. Exclude staging from usable pull locations. REC-SOUTH and MV-M1 are last resorts; prefer regular storage. 200/300 aisles belong to Building 100. Calculate coverage from verified free quantities and outstanding replenishment, avoiding double counting. Track MV-M1 date added and date requested separately. Confirm cutoff rules with operations (2 PM Eastern).
@@ -42,3 +43,6 @@ Claim: atomic server-side conditional update from Assigned to In progress with a
 
 ## Acceptance tests
 Compare snapshot against exports; test multiple clients with same SKU, pagination, stale data, partial API failure, duplicate sync, existing replenishment, exclusive MV-M1, OOS, POD, investigation, regular shelf/storage, simultaneous claims, partial pulls, release, issue, transfer failure and completed-but-still-short reconciliation. Verify authorization, audit, rate limits and device behavior. Enable write-back only with separate employer approval and sandbox testing.
+
+## Current functional requirements
+See [FUNCTIONAL_REQUIREMENTS.md](FUNCTIONAL_REQUIREMENTS.md). OOS follow-ups are independently tracked per client/SKU/order, not per SKU alone; preserve dates, statuses and notes across refreshes. Manual dispatch and claims are Supabase operations, not Logiwa operations.

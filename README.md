@@ -1,8 +1,8 @@
-# D2C Assist + Dispatch Runner
+# D2C Shortage Assistant + Dispatch Runner
 
 ## Current deployment
 
-- [D2C Assist](https://d2c-assist.vercel.app/) — integration demonstration, sample data only.
+- [D2C Shortage Assistant](https://d2c-assist.vercel.app/) — integration demonstration, sample data only.
 - [Dispatch Runner](https://d2c-assist.vercel.app/runner/) — production companion pending JumpCloud SSO; no-sign-in demo linked.
 - [Side-by-side Assist demo](https://d2c-assist.vercel.app/demo.html) and [Runner demo](https://d2c-assist.vercel.app/demo.html?runner=1) — fictional scenarios, same-browser synchronization and simulated claims.
 - `legacy-assist.html` — previous export-based workspace.
@@ -26,7 +26,7 @@ Internal warehouse operations workspace and mobile replenishment companion. Desi
 
 | Application | Purpose |
 | --- | --- |
-| [D2C Assist](https://d2c-assist.vercel.app/) | Office dashboard, shortage analysis, task dispatch, reports and operational tools |
+| [D2C Shortage Assistant](https://d2c-assist.vercel.app/) | Office dashboard, shortage analysis, task dispatch, reports and operational tools |
 | [D2C Runner](https://d2c-assist.vercel.app/runner/) | Mobile assignment queue for warehouse runners; installable web app for compatible Zebra devices |
 
 ## Earlier export-based capabilities

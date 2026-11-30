@@ -36,3 +36,16 @@ Replace routine manual uploads with authorized live Logiwa reads; retain manual 
 
 ## Proactive MV-M1 Portal
 Monitor all relevant D2C SKUs with MV-M1 availability, not only current shortages. Separate immediate uncovered demand from low local stock and zero usable local stock. Show free pickable stock, verified accessible physical storage, pending replenishment, unverified/returns inventory, MV-M1 availability and outstanding requests separately. A stray unit in a cart, NYRC LPN, Transfer or Receiving Dock must not suppress a low-stock alert. Avoid double counting stock and replenishment coverage. Use configurable per-SKU or brand thresholds; consider demand history when authorized and available. Notify on meaningful transitions, deduplicate alerts and track outstanding requests so repeated polling does not generate duplicate requests. Provide proactive request review and manual approval; do not automatically order or transfer stock. Surface actionable alerts on Assist Overview and retain detailed monitoring in the MV-M1 Portal. Live monitoring requires authorized Logiwa API access; no live integration is enabled.
+
+## Current shortage-only scope (supersedes earlier navigation roadmap)
+NC State PO, tickets, list generator, Quick Links and Break Glass are archived side-project tools, not part of the current integration scope.
+
+## API contract checklist — endpoint names and credentials TBD
+- Overview / Shortage Center: outstanding shipment orders and lines, client/brand, SKU, order dates, shortage quantities, stable order IDs; deduplicate orders and client/SKU pairs. Reconcile free inventory and pending replenishment without double counting. Brand multi-select applies to the same snapshot.
+- Inventory: on-hand, allocated and authoritative free quantity, location metadata, LPN, client and warehouse. Never recommend allocated stock. Prefer sufficient free pickable shelf stock, then other eligible shelves, then storage. Distinguish zero free stock from zero physical stock and unknown inventory.
+- Replenishment Monitor: job IDs/codes, source/destination, requested and completed quantities, status and timestamps. Verify completion and reconcile partial/canceled jobs.
+- MV-M1: authorized virtual warehouse inventory reads, request tracking and verified receipts. Request history may remain app-owned unless supported by Logiwa.
+- POD Hats: The Game shortage orders with approved POD tags, exact required quantity, free inventory in buildings 88 and 100, verified transfer completion.
+- Runner: app-owned atomic claim/release, multiple tasks per runner, preserve partial progress, server-side authorization; Logiwa transfer writes only after explicit approval and validation. Runner issues are app-owned unless an approved API supports them.
+- Confirm with IT: API version/base URL, authentication scheme, credential count, read/write scopes, warehouse/client access, pagination, rate limits, update timestamps, webhook support, sandbox and transfer semantics. No endpoint names or credential scheme are assumed.
+- Start read-only; keep write permissions disabled until approved and tested. Never expose credentials in HTML or GitHub.

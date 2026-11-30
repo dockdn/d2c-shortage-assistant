@@ -15,6 +15,8 @@ JumpCloud SSO is the intended company sign-in for both applications. The Runner 
 
 ## Integration handoff
 
+Start with [FUNCTIONAL_REQUIREMENTS.md](FUNCTIONAL_REQUIREMENTS.md) for the current intended workflow and section-by-section requirements. The historical workflow below is reference only, not current production functionality.
+
 See [LOGIWA_INTEGRATION.md](LOGIWA_INTEGRATION.md) for provider discovery, internal data contracts, routing precedence, location rules, claim transactions, reconciliation, security and acceptance tests. Source comments identify integration seams. No provider endpoint or credential format is assumed.
 
 ## Existing architecture and historical workflow
@@ -27,7 +29,7 @@ Internal warehouse operations workspace and mobile replenishment companion. Desi
 | Application | Purpose |
 | --- | --- |
 | [D2C Shortage Assistant](https://d2c-assist.vercel.app/) | Office dashboard, shortage analysis, task dispatch, reports and operational tools |
-| [D2C Runner](https://d2c-assist.vercel.app/runner/) | Mobile assignment queue for warehouse runners; installable web app for compatible Zebra devices |
+| [Dispatch Runner](https://d2c-assist.vercel.app/runner/) | Mobile assignment queue for warehouse runners; installable web app for compatible Zebra devices |
 
 ## Earlier export-based capabilities
 
@@ -40,7 +42,7 @@ Internal warehouse operations workspace and mobile replenishment companion. Desi
 - Report partial pulls, completion or issues. Linked completion updates the office status to Resolved; issues update it to Under Investigation and surface an in-app notice.
 - Access saved reports, POD hat replenishment, purchase order builder, list and ticket generators, quick links, emergency handbook and SmartSearch.
 
-## Operational workflow
+## Historical export-based operational workflow
 
 1. Export current reports from Logiwa and upload them in Assist.
 2. Review inventory coverage and choose a SKU status.
@@ -50,7 +52,7 @@ Internal warehouse operations workspace and mobile replenishment companion. Desi
 6. Assist receives the linked outcome through shared workspace state. Resolved items are hidden from the default active view but remain accessible through the Resolved filter while present in the current report.
 7. Verify and record inventory movements in Logiwa separately.
 
-## Architecture
+## Historical architecture and target integration
 
 Static HTML, CSS and JavaScript hosted on Vercel. GitHub holds application source. The earlier implementation used Supabase password authentication. The target architecture uses JumpCloud for employee identity and Supabase for PostgreSQL storage, task transactions and row-level security. Browser-side XLSX/JSZip libraries process uploaded files; shared report results and operational state are persisted to Supabase. Both clients use periodic polling, not background push notifications.
 

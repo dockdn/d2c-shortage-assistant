@@ -1,4 +1,20 @@
-# D2C Assist + D2C Runner
+# D2C Assist + Dispatch Runner
+
+## Current deployment
+
+- [D2C Assist](https://d2c-assist.vercel.app/) — integration demonstration, sample data only.
+- [Dispatch Runner](https://d2c-assist.vercel.app/runner/) — existing authenticated Supabase companion.
+- [Side-by-side Assist demo](https://d2c-assist.vercel.app/demo.html) and [Runner demo](https://d2c-assist.vercel.app/demo.html?runner=1) — fictional scenarios, same-browser synchronization and simulated claims.
+- `legacy-assist.html` — previous export-based workspace.
+
+GitHub main deploys to Vercel. The new root and demo are not connected to live Logiwa or the existing Runner database. No production claims, API credentials or inventory write-back are implemented.
+
+## Integration handoff
+
+See [LOGIWA_INTEGRATION.md](LOGIWA_INTEGRATION.md) for provider discovery, internal data contracts, routing precedence, location rules, claim transactions, reconciliation, security and acceptance tests. Source comments identify integration seams. No provider endpoint or credential format is assumed.
+
+## Existing architecture and historical workflow
+
 
 Internal warehouse operations workspace and mobile replenishment companion. Designed to reduce manual report processing, printed pull lists and communication delays between the office and warehouse floor.
 
@@ -9,7 +25,7 @@ Internal warehouse operations workspace and mobile replenishment companion. Desi
 | [D2C Assist](https://d2c-assist.vercel.app/) | Office dashboard, shortage analysis, task dispatch, reports and operational tools |
 | [D2C Runner](https://d2c-assist.vercel.app/runner/) | Mobile assignment queue for warehouse runners; installable web app for compatible Zebra devices |
 
-## Current capabilities
+## Earlier export-based capabilities
 
 - Import Logiwa shortage, inventory-by-location and optional replenishment task exports.
 - Calculate outstanding needs after shelf stock and pending replenishment coverage; distinguish physical storage, virtual locations and exceptions.
@@ -49,7 +65,7 @@ The runner_result_sync database trigger updates linked SKU state when a Runner t
 
 Both HTML entry points include numbered section comments and a source table of contents.
 
-### index.html — Assist
+### legacy-assist.html — Earlier Assist source guide
 
 1. Document head, dependencies and styles
 2. Sidebar and workspace toolbar
@@ -78,7 +94,7 @@ Other Runner files: manifest.webmanifest (installation metadata), icon.svg (bran
 
 ## Deployment and access
 
-Deploy the repository through Vercel as a static site, without a build command. The root serves Assist and /runner/ serves Runner. Existing Supabase configuration and approved workspace membership are required. Users can sign in with approved accounts; new registrations require membership approval. On compatible Android/Zebra Chrome devices, open Runner and use the browser's install or add-to-home-screen option.
+Deploy the repository through Vercel as a static site, without a build command. The root serves the integration demo and /runner/ serves the existing authenticated Runner. Existing Supabase configuration and approved workspace membership are required. Users can sign in with approved accounts; new registrations require membership approval. On compatible Android/Zebra Chrome devices, open Runner and use the browser's install or add-to-home-screen option.
 
 ## Security and production readiness
 

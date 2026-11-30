@@ -7,3 +7,6 @@ IT must select supported SAML/OIDC integration and session architecture, configu
 
 ## TODO(SUPABASE-01)
 Implement atomic claim/release using authenticated employee ID, conditional status/version update, claim timestamp and ownership checks. Restrict task changes by role and owner; record partial pulls, completion, issue and audit events. Synchronize Assist and Runner across devices. Test simultaneous claims and expired sessions. No Logiwa API is required to claim tasks. Logiwa is only needed for inventory and transfer verification/reconciliation.
+
+## TODO(SUPABASE-02) and order follow-ups
+Manual dispatch creates an authorized task with SKU/item, quantity, task type, urgency, location and optional notes. Persist independent OOS follow-ups by client/SKU/order (stable line identifiers where needed), with status, date and notes. Preserve audit and role checks. See [FUNCTIONAL_REQUIREMENTS.md](FUNCTIONAL_REQUIREMENTS.md). Separate demo pages are reference only, not required production workflow.

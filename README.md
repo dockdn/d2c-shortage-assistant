@@ -3,11 +3,15 @@
 ## Current deployment
 
 - [D2C Assist](https://d2c-assist.vercel.app/) — integration demonstration, sample data only.
-- [Dispatch Runner](https://d2c-assist.vercel.app/runner/) — existing authenticated Supabase companion.
+- [Dispatch Runner](https://d2c-assist.vercel.app/runner/) — production companion pending JumpCloud SSO; no-sign-in demo linked.
 - [Side-by-side Assist demo](https://d2c-assist.vercel.app/demo.html) and [Runner demo](https://d2c-assist.vercel.app/demo.html?runner=1) — fictional scenarios, same-browser synchronization and simulated claims.
 - `legacy-assist.html` — previous export-based workspace.
 
 GitHub main deploys to Vercel. The new root and demo are not connected to live Logiwa or the existing Runner database. No production claims, API credentials or inventory write-back are implemented.
+
+## Employee access
+
+JumpCloud SSO is the intended company sign-in for both applications. The Runner password form is removed from the current entry point; the demo requires no login. Production data access remains disabled until IT configures verified identity and authorization. See [AUTH_AND_TASKS.md](AUTH_AND_TASKS.md).
 
 ## Integration handoff
 
@@ -48,7 +52,7 @@ Internal warehouse operations workspace and mobile replenishment companion. Desi
 
 ## Architecture
 
-Static HTML, CSS and JavaScript hosted on Vercel. GitHub holds application source. Supabase provides authentication, PostgreSQL storage and row-level security. Browser-side XLSX/JSZip libraries process uploaded files; shared report results and operational state are persisted to Supabase. Both clients use periodic polling, not background push notifications.
+Static HTML, CSS and JavaScript hosted on Vercel. GitHub holds application source. The earlier implementation used Supabase password authentication. The target architecture uses JumpCloud for employee identity and Supabase for PostgreSQL storage, task transactions and row-level security. Browser-side XLSX/JSZip libraries process uploaded files; shared report results and operational state are persisted to Supabase. Both clients use periodic polling, not background push notifications.
 
 Key database tables:
 
@@ -94,7 +98,7 @@ Other Runner files: manifest.webmanifest (installation metadata), icon.svg (bran
 
 ## Deployment and access
 
-Deploy the repository through Vercel as a static site, without a build command. The root serves the integration demo and /runner/ serves the existing authenticated Runner. Existing Supabase configuration and approved workspace membership are required. Users can sign in with approved accounts; new registrations require membership approval. On compatible Android/Zebra Chrome devices, open Runner and use the browser's install or add-to-home-screen option.
+Deploy the repository through Vercel as a static site, without a build command. The root serves the integration demo and /runner/ serves the production Runner access placeholder. Demo access requires no account. Production access remains disabled pending JumpCloud SSO and authorized database session mapping. On compatible Android/Zebra Chrome devices, open Runner and use the browser's install or add-to-home-screen option.
 
 ## Security and production readiness
 

@@ -7482,5 +7482,5 @@ function lpRender(tab){const nav=document.getElementById("lpNav");nav.replaceChi
 };root.innerHTML=views[tab]()}
 function lpPo(){const q=Number(document.getElementById("lpQty").value);document.getElementById("lpPoResult").textContent=Number.isInteger(q)&&q>0?"Sample PO: "+document.getElementById("lpProduct").value+" × "+q+" · Preview only, no PO created.":"Enter a positive whole quantity."}
 </script>
-</body>
+<script>if(location.hash==="#purchaseorders")showPage("purchaseorders");</script></body>
 </html>
